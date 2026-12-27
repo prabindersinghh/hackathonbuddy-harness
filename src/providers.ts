@@ -13,7 +13,7 @@ const run: Run = (cmd, args, input, cwd) => new Promise((done, fail) => {
   // The usual install folders, which are often missing from the path. Windows spells the name "Path".
   const at = Object.keys(env).find((k) => k.toLowerCase() === "path") ?? "PATH"; env[at] = [join(homedir(), ".local", "bin"), ...(win ? [join(env.APPDATA ?? homedir(), "npm")] : ["/opt/homebrew/bin", "/usr/local/bin"]), env[at]].filter(Boolean).join(delimiter);
   // Without these the app uses its owner's own sign-in, which is what they chose.
-  for (const k of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "GMAIL_APP_PASSWORD", "SESSION_SECRET", "CRON_SECRET"]) delete env[k];
+  for (const k of ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "GMAIL_APP_PASSWORD", "SMTP_PASSWORD", "SESSION_SECRET", "CRON_SECRET"]) delete env[k];
   // Windows installs these as .cmd files, which need a shell. Every argument here is fixed text, and the prompt goes in through stdin.
   const p = win ? spawn([cmd, ...args.map((a) => (a === "" ? '""' : a))].join(" "), { cwd, env, shell: true, windowsHide: true }) : spawn(cmd, args, { cwd, env });
   let out = "", err = ""; const t = setTimeout(() => { p.kill(); fail(new Error(`${cmd} took too long`)); }, 240_000);

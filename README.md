@@ -1,13 +1,43 @@
-# HackathonBuddy harness
+<p align="center"><img src="docs/banner.png" alt="HackathonBuddy: your own hackathon tracker" width="100%"></p>
 
-Your own hackathon tracker and daily email. It runs on your computer, keeps your data there, and is free.
+<p align="center">
+  <a href="https://github.com/prabindersinghh/hackathonbuddy-harness/actions/workflows/test.yml"><img src="https://github.com/prabindersinghh/hackathonbuddy-harness/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <img src="https://img.shields.io/badge/licence-AGPL--3.0-2b5ea8" alt="Licence: AGPL-3.0">
+  <img src="https://img.shields.io/badge/node-22%2B-2b5ea8" alt="Node 22 or newer">
+  <img src="https://img.shields.io/badge/price-free-7fb800" alt="Free">
+</p>
 
-- **Finds:** open hackathons, updated every hour, from [HackathonBuddy](https://hackathonbuddy.com)
-- **Matches:** only what fits your subjects, cities, team size and time
-- **Scores:** how worthwhile each one is, out of 100, by rules you can read in `src/score.ts`
-- **Tracks:** saved, registered, shortlisted, finalist, won
-- **Emails:** one message a day, from your own Gmail
-- **Explores:** searches the wider web with your own AI, if you connect one
+<p align="center"><b>Find hackathons that fit you, track the ones you enter, and get one email a day.</b><br>It runs on your computer, keeps your data there, and is free.</p>
+
+<p align="center"><a href="#start">Start</a> &nbsp; <a href="#choose-what-you-want">Choose what you want</a> &nbsp; <a href="#get-the-daily-email">Daily email</a> &nbsp; <a href="#connect-your-own-ai-optional">Your own AI</a> &nbsp; <a href="https://hackathonbuddy.com">Website</a></p>
+
+<table>
+<tr>
+<td width="62%"><img src="docs/tracker.png" alt="The tracker: your saved hackathons, then the best matches with a score"></td>
+<td><img src="docs/email.png" alt="The daily email with the best matches"></td>
+</tr>
+<tr><td align="center">The tracker</td><td align="center">The daily email</td></tr>
+</table>
+
+## What it does
+
+| | |
+|---|---|
+| **Finds** | Open hackathons, updated every hour, from [HackathonBuddy](https://hackathonbuddy.com) |
+| **Matches** | Only what fits your subjects, cities, team size and time |
+| **Scores** | How worthwhile each one is, out of 100, by rules you can read in [`src/score.ts`](src/score.ts) |
+| **Tracks** | Saved, registered, shortlisted, finalist, won |
+| **Emails** | One message a day, from your own Gmail |
+| **Explores** | Searches the wider web with your own AI, if you connect one |
+
+```mermaid
+flowchart LR
+  A[HackathonBuddy list] --> B[Matches your choices]
+  X[Your own AI, optional] --> B
+  B --> C[Score out of 100]
+  C --> D[Tracker on your computer]
+  C --> E[Daily email from your Gmail]
+```
 
 ## Start
 
