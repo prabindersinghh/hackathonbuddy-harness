@@ -1,0 +1,27 @@
+name: daily email
+# Sends your email every morning at 8:07 in India, with your computer off. Works only in your own private copy.
+# Set the variable DAILY_EMAIL to 1, and the secrets HACKATHONBUDDY_KEY, GMAIL_USER and GMAIL_APP_PASSWORD.
+on:
+  schedule: [{ cron: "37 2 * * *" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  send:
+    if: vars.DAILY_EMAIL == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v5
+        with: { path: .data, key: "data-${{ github.run_id }}", restore-keys: data- }
+      - run: npm run email
+        env:
+          HACKATHONBUDDY_KEY: ${{ secrets.HACKATHONBUDDY_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

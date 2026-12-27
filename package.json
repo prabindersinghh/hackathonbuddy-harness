@@ -1,0 +1,17 @@
+{
+  "name": "hackathonbuddy-harness",
+  "version": "1.0.0",
+  "description": "Your own hackathon tracker and daily email. Runs on your computer.",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=.env src/tracker.ts",
+    "email": "tsx --env-file-if-exists=.env src/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0", "nodemailer": "^11.4.1", "tsx": "^4.23.16", "zod": "^4.6.7" },
+  "devDependencies": { "@types/node": "^26.6.12", "@types/nodemailer": "^8.0.2", "typescript": "^7.1.2", "vitest": "^5.1.2" }
+}
