@@ -26,7 +26,8 @@ const Links = z.object({ results: z.array(z.object({ url: z.string(), title: z.s
 
 /** Searches the web once a day for what you like, with your own AI. */
 export async function explore(s: Store, c: Config, now = Date.now()): Promise<Found[]> {
-  if (c.ai.use === "none" || (s.data.lastSearch && now - +new Date(s.data.lastSearch) < 20 * 36e5)) return [];
+  // Ollama has no web search of its own, so it only writes the summary.
+  if (c.ai.use === "none" || c.ai.use === "ollama" || (s.data.lastSearch && now - +new Date(s.data.lastSearch) < 20 * 36e5)) return [];
   const when = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric" }).format(new Date(now + 20 * 864e5));
   const asks = [...c.themes.slice(0, 2).map((t) => `${t} hackathon ${when} registration open`), ...c.cities.slice(0, 2).map((x) => `hackathon in ${x} ${when} register`), `hackathon ${when} India registration open`, `company hackathon ${when} students register`, `global online hackathon ${when} register`].slice(0, 5);
   const ask = (l: string[]) => `Search the web for each of these, one search each:\n${l.map((x) => `- ${x}`).join("\n")}`, use = c.ai.use, all: Found[] = [];

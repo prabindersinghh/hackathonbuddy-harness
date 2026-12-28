@@ -1,6 +1,7 @@
 name: daily email
 # Sends your email every morning at 8:07 in India, with your computer off. Works only in your own private copy.
-# Set the variable DAILY_EMAIL to 1, and the secrets HACKATHONBUDDY_KEY, GMAIL_USER and GMAIL_APP_PASSWORD.
+# Set the variable DAILY_EMAIL to 1, and the secrets HACKATHONBUDDY_KEY, EMAIL_USER and EMAIL_PASSWORD (the same values npm run setup put in .env).
+# For a provider other than Gmail, Yahoo, iCloud or Zoho, also set EMAIL_PROVIDER to other, EMAIL_HOST and EMAIL_PORT.
 on:
   schedule: [{ cron: "37 2 * * *" }]
   workflow_dispatch:
@@ -20,6 +21,11 @@ jobs:
       - run: npm run email
         env:
           HACKATHONBUDDY_KEY: ${{ secrets.HACKATHONBUDDY_KEY }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_PROVIDER: ${{ secrets.EMAIL_PROVIDER }}
+          EMAIL_HOST: ${{ secrets.EMAIL_HOST }}
+          EMAIL_PORT: ${{ secrets.EMAIL_PORT }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}

@@ -9,7 +9,7 @@
 
 <p align="center"><b>Find hackathons that fit you, track the ones you enter, and get one email a day.</b><br>It runs on your computer, keeps your data there, and is free.</p>
 
-<p align="center"><a href="#start">Start</a> &nbsp; <a href="#choose-what-you-want">Choose what you want</a> &nbsp; <a href="#get-the-daily-email">Daily email</a> &nbsp; <a href="#connect-your-own-ai-optional">Your own AI</a> &nbsp; <a href="https://hackathonbuddy.com">Website</a></p>
+<p align="center"><a href="#get-your-free-key">Your free key</a> &nbsp; <a href="#start">Start</a> &nbsp; <a href="#choose-what-you-want">Choose what you want</a> &nbsp; <a href="#get-the-daily-email">Daily email</a> &nbsp; <a href="#connect-your-own-ai-optional">Your own AI</a> &nbsp; <a href="https://hackathonbuddy.com">Website</a></p>
 
 <table>
 <tr>
@@ -39,20 +39,37 @@ flowchart LR
   C --> E[Daily email from your Gmail]
 ```
 
+## Get your free key
+
+Your copy gets its list of hackathons from HackathonBuddy, so it needs a free key. You make it once, in about a minute:
+
+1. Open **[hackathonbuddy.com/key](https://hackathonbuddy.com/key)**.
+2. Sign in with Google. This is the only sign-up, and it is free.
+3. Press **Make a key**, then **Copy key**. It starts with `hb_`, and it is shown only once.
+4. Keep it for the next step: `npm run setup` asks for it first.
+
+You can make a new key at any time on the same page, or in **Settings → Your own copy**. The old one then stops working. Keep it to yourself, as it works 48 times a day.
+
 ## Start
 
-You need [Node.js 22](https://nodejs.org) or newer.
+You need [Node.js 22](https://nodejs.org) or newer, and [your free key](#get-your-free-key).
 
 ```
 git clone https://github.com/prabindersinghh/hackathonbuddy-harness
 cd hackathonbuddy-harness
 npm install
-cp .env.example .env
+npm run setup
 ```
 
-1. Sign up at [hackathonbuddy.com](https://hackathonbuddy.com). In Settings, under Your own copy, make a key.
-2. Put it in `.env` as `HACKATHONBUDDY_KEY`.
-3. Run `npm start` and open http://localhost:4100.
+Setup asks a few questions and writes the files for you:
+
+1. **Your HackathonBuddy key.** Paste the key you made. Setup checks it with the site straight away.
+2. **Your email**, for the daily email. Optional.
+3. **Your AI**, if you want one. Optional.
+
+It can send you a test email at the end.
+
+Then run `npm start` and open http://localhost:4100.
 
 ## Choose what you want
 
@@ -68,16 +85,23 @@ Edit `config.json`. An empty list means everything.
 | `minPrizeInr` | `50000` | Smallest prize, in rupees |
 | `beginnerOnly`, `freeOnly`, `hideWomenOnly` | `true` | Extra filters |
 | `avoid` | `["quiz"]` | Words that rule an event out |
+| `emailHour` | `8` | The daily email goes after this hour |
 
 Subjects: AI, Web3, Health, Fintech, Hardware, Cybersecurity, Climate, Education, Agriculture, Social good, Gaming, Data, Design, Mobility, Space, Open innovation.
 
 ## Get the daily email
 
-1. Make an [app password](https://myaccount.google.com/apppasswords) for your Gmail.
-2. Put `GMAIL_USER` and `GMAIL_APP_PASSWORD` in `.env`.
-3. Run `npm run email`. Add `-- --preview` to see it without sending.
+It comes from your own email account, to you. Nothing goes through HackathonBuddy.
 
-To get it every morning with your computer off, make a **private** copy of this repository and follow the note at the top of `.github/workflows/daily-email.yml`.
+`npm run setup` asks for your address and an app password, works out your provider (Gmail, Zoho, Yahoo, iCloud, or any other with SMTP), sends a test email, and can turn on the daily email. Gmail needs an [app password](https://myaccount.google.com/apppasswords), not your normal one, and two-step verification must be on.
+
+| Command | What it does |
+|---|---|
+| `npm run email` | Sends today's email now. Add `-- --preview` to save it as `email.html` instead |
+| `npm run daily -- on` | Sends it once a day, after `emailHour` in `config.json`. Your computer checks every hour, so if it was asleep the email comes when it wakes |
+| `npm run daily -- off` | Stops it |
+
+To get it with your computer off, make a **private** copy of this repository and follow the note at the top of `.github/workflows/daily-email.yml`.
 
 ## Connect your own AI (optional)
 
@@ -90,6 +114,9 @@ Set `ai.use` in `config.json`:
 | `openai-key` | An OpenAI API key in `.env` | You, by use |
 | `claude-app` | Claude Code on this computer, with your own sign-in | Your plan's limits |
 | `codex-app` | Codex on this computer, with your own sign-in | Your plan's limits |
+| `ollama` | [Ollama](https://ollama.com) on this computer. Writes the summary; it cannot search the web | Nobody |
+
+With any of these, each email starts with a two or three sentence summary of what suits you best. `npm run setup` sets this for you.
 
 The app choices start the official app and read its answer. This project never sees or stores your sign-in. An API key is the better choice for anything that runs by itself, so check your provider's terms.
 
@@ -98,6 +125,14 @@ The app choices start the official app and read its answer. This project never s
 ## What is not here
 
 This repository is the tracker and the harness. The HackathonBuddy website, its search agents, playbooks and coaches are separate and are not open source.
+
+## If something goes wrong
+
+| You see | What to do |
+|---|---|
+| `Add HACKATHONBUDDY_KEY to .env` | You have no key yet. [Get your free key](#get-your-free-key), then run `npm run setup`. |
+| `That key is not valid` | The key was mistyped, or you made a newer one. Make a new key at [hackathonbuddy.com/key](https://hackathonbuddy.com/key) and run `npm run setup` again. |
+| `This key has been used 48 times today` | It works again tomorrow. Someone else may be using your key: make a new one. |
 
 ## Help
 

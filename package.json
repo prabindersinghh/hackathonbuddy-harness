@@ -9,6 +9,8 @@
   "scripts": {
     "start": "tsx --env-file-if-exists=.env src/tracker.ts",
     "email": "tsx --env-file-if-exists=.env src/run.ts",
+    "setup": "tsx src/setup.ts",
+    "daily": "tsx src/daily.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

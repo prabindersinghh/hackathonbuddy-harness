@@ -45,3 +45,16 @@ test("the email leads with what fits, and marks what nobody has checked", () => 
   expect(m.subject).toBe("1 open hackathon fits you"); expect(m.text).toContain("Alpha Hack"); expect(m.text).toMatch(/Check them yourself[\s\S]*Hidden Hack/);
 });
 test("skips lists, social posts and unsafe links", () => { for (const [url, title] of [["https://linkedin.com/x", "Hackathon"], ["https://a.com/x", "Top 10 hackathons"], ["http://a.com/hackathon", "Hack"], ["nonsense", "Hack"]]) expect(worthReading({ url, title })).toBe(false); expect(worthReading({ url: "https://a.edu/hackathon", title: "Hack 2027" })).toBe(true); });
+
+test("your own email: provider from the address, old Gmail settings still work, once a day", async () => {
+  const { mailbox, guess, dueNow } = await import("../src/mail");
+  expect(["a@gmail.com", "a@zoho.in", "a@yahoo.co.in", "a@icloud.com", "a@college.edu"].map(guess)).toEqual(["gmail", "zoho-in", "yahoo", "icloud", "other"]);
+  expect(mailbox({ GMAIL_USER: "a@gmail.com", GMAIL_APP_PASSWORD: "abcd efgh ijkl mnop" })).toMatchObject({ user: "a@gmail.com", pass: "abcdefghijklmnop", to: "a@gmail.com", smtp: { service: "gmail" } });
+  expect(mailbox({ EMAIL_USER: "me@zoho.in", EMAIL_PASSWORD: "x", EMAIL_TO: "you@x.in" })).toMatchObject({ to: "you@x.in", smtp: { host: "smtp.zoho.in", port: 465 } });
+  expect(() => mailbox({ EMAIL_USER: "me@college.edu", EMAIL_PASSWORD: "x" })).toThrow(/EMAIL_HOST/);
+  expect(mailbox({ EMAIL_USER: "me@college.edu", EMAIL_PASSWORD: "x", EMAIL_HOST: "smtp.college.edu", EMAIL_PORT: "465" })!.smtp).toEqual({ host: "smtp.college.edu", port: 465, secure: true });
+  expect(mailbox({})).toBeNull();
+  const at = (h: number, d = 28) => new Date(2026, 11, d, h, 30);
+  expect(dueNow(null, 8, at(7))).toBe(false); expect(dueNow(null, 8, at(9))).toBe(true);
+  expect(dueNow(at(9).toISOString(), 8, at(15))).toBe(false); expect(dueNow(at(9, 27).toISOString(), 8, at(8))).toBe(true);
+});

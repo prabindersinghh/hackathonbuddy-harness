@@ -3,7 +3,7 @@ import { dirname } from "node:path";
 import type { Hackathon } from "./types";
 
 export type Found = { url: string; title: string };
-export type Data = { tracked: Record<string, { stage: string; notes: string; h: Hackathon }>; lastEmail: string | null; lastSearch: string | null; found: Found[]; ai: { day: string; today: number; month: number } };
+export type Data = { tracked: Record<string, { stage: string; notes: string; h: Hackathon }>; lastEmail: string | null; /** When --daily last ran to the end, sent or not. */ lastDaily?: string | null; lastSearch: string | null; found: Found[]; ai: { day: string; today: number; month: number } };
 const EMPTY: Data = { tracked: {}, lastEmail: null, lastSearch: null, found: [], ai: { day: "", today: 0, month: 0 } };
 
 /** Everything is one file on this computer. It is written whole and then swapped in, so a crash cannot leave half a file. */

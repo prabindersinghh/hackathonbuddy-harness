@@ -9,7 +9,7 @@ export async function getHackathons(o: { fresh?: boolean; now?: number; get?: ty
   const now = o.now ?? Date.now(), old: Cache | null = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, "utf8")) : null;
   if (old && !o.fresh && now - old.at < HOUR) return old.list;
   const key = process.env.HACKATHONBUDDY_KEY;
-  if (!key) throw new Error("Add HACKATHONBUDDY_KEY to .env. Get it free at hackathonbuddy.com: Settings, Your own copy.");
+  if (!key) throw new Error("Add HACKATHONBUDDY_KEY to .env. Get it free at https://hackathonbuddy.com/key, or run npm run setup.");
   try {
     const r = await (o.get ?? fetch)(`${process.env.HACKATHONBUDDY_URL ?? "https://hackathonbuddy.com"}/api/feed`, { headers: { authorization: `Bearer ${key}` }, signal: AbortSignal.timeout(30_000) });
     const j = (await r.json().catch(() => ({}))) as { error?: string; hackathons?: (Omit<Hackathon, "links"> & { listed?: number })[] };
