@@ -84,6 +84,7 @@ Edit `config.json`. An empty list means everything.
 | `minDays` | `7` | Days you need before entry closes |
 | `minPrizeInr` | `50000` | Smallest prize, in rupees |
 | `beginnerOnly`, `freeOnly`, `hideWomenOnly` | `true` | Extra filters |
+| `internshipOnly` | `true` | Only events that can lead to an internship or a PPI |
 | `avoid` | `["quiz"]` | Words that rule an event out |
 | `emailHour` | `8` | The daily email goes after this hour |
 

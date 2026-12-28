@@ -53,8 +53,8 @@ export function worthIt(
   return { score: Math.round(35 * prize + 25 * odds + 15 * time + 15 * clamp(trust) + 10 * fit), reasons };
 }
 
-type Wants = Pick<Prefs, "themes" | "modes" | "cities" | "minPrizeInr" | "beginnerOnly" | "freeOnly"> & Partial<Pick<Prefs, "team" | "minDays" | "hideWomenOnly" | "avoid">>;
-export type Matchable = Pick<Hackathon, "title" | "organiser" | "themes" | "mode" | "city" | "prizeInr" | "beginner" | "entryFee" | "teamMin" | "teamMax" | "womenOnly" | "regClose">;
+type Wants = Pick<Prefs, "themes" | "modes" | "cities" | "minPrizeInr" | "beginnerOnly" | "freeOnly"> & Partial<Pick<Prefs, "team" | "minDays" | "hideWomenOnly" | "internshipOnly" | "avoid">>;
+export type Matchable = Pick<Hackathon, "title" | "organiser" | "themes" | "mode" | "city" | "prizeInr" | "beginner" | "entryFee" | "teamMin" | "teamMax" | "womenOnly" | "regClose"> & { internship?: boolean };
 /** Whether an event passes every filter someone set. A fact the listing leaves out never rules it out, except a prize or a theme they asked for. */
 export function matches(h: Matchable, p: Wants, now = Date.now()): boolean {
   if (p.themes.length && !h.themes.some((t) => p.themes.includes(t))) return false;
@@ -66,6 +66,7 @@ export function matches(h: Matchable, p: Wants, now = Date.now()): boolean {
   if (p.team && ((h.teamMin ?? 1) > p.team || (h.teamMax ?? 99) < p.team)) return false;
   if (p.minDays && h.regClose && +new Date(h.regClose) - now < p.minDays * DAY) return false;
   if (p.hideWomenOnly && h.womenOnly) return false;
+  if (p.internshipOnly && !h.internship) return false;
   if (p.avoid?.length) { const text = `${h.title} ${h.organiser ?? ""}`.toLowerCase(); if (p.avoid.some((w) => text.includes(w.toLowerCase()))) return false; }
   return true;
 }

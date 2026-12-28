@@ -9,6 +9,7 @@
   "team": 0,
   "minDays": 0,
   "hideWomenOnly": false,
+  "internshipOnly": false,
   "avoid": [],
   "ai": { "use": "none", "dailyTokens": 120000, "monthlyTokens": 1500000 }
 }
