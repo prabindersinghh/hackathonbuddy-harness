@@ -27,7 +27,7 @@ export function worthIt(
   const opened = h.regOpen ? (now - +new Date(h.regOpen)) / DAY : null;
   if (h.registrations !== null && (opened === null || opened > 3)) {
     odds = clamp(1 - Math.log10(Math.max(h.registrations, 20) / 20) / 2.7);
-    say(`${h.registrations.toLocaleString("en-IN")} registered so far`, odds >= 0.5);
+    say(h.registrations === 0 ? "Nobody has registered yet, so your odds are good" : `${h.registrations.toLocaleString("en-IN")} registered so far`, odds >= 0.5);
   } else if (h.registrations !== null) say("Just opened, so the field size is unknown", true);
 
   let time = 0.4;

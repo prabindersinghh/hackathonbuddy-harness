@@ -11,6 +11,20 @@
 
 <p align="center"><a href="#get-your-free-key">Your free key</a> &nbsp; <a href="#start">Start</a> &nbsp; <a href="#choose-what-you-want">Choose what you want</a> &nbsp; <a href="#get-the-daily-email">Daily email</a> &nbsp; <a href="#connect-your-own-ai-optional">Your own AI</a> &nbsp; <a href="https://hackathonbuddy.com">Website</a></p>
 
+> **Up and running in 3 steps, about 5 minutes**
+>
+> 1. Get your free key at **[hackathonbuddy.com/key](https://hackathonbuddy.com/key)** (sign in with Google, press **Make a key**).
+> 2. Install [Node.js 22](https://nodejs.org), then run:
+>    ```
+>    git clone https://github.com/prabindersinghh/hackathonbuddy-harness
+>    cd hackathonbuddy-harness
+>    npm install
+>    npm run setup
+>    ```
+> 3. Run `npm start` and open **http://localhost:4100**. That's it.
+>
+> Stuck? See [If something goes wrong](#if-something-goes-wrong).
+
 <table>
 <tr>
 <td width="62%"><img src="docs/tracker.png" alt="The tracker: your saved hackathons, then the best matches with a score"></td>
@@ -125,9 +139,11 @@ The app choices start the official app and read its answer. This project never s
 
 **It stops at your limit.** `dailyTokens` and `monthlyTokens` cap what the AI may use. A full web search needs about 60,000 to 110,000 tokens. One search can end slightly over, so with an API key also set a spending limit with your provider.
 
-## What is not here
+## How it works, and what is not here
 
-This repository is the tracker and the harness. The HackathonBuddy website, its search agents, playbooks and coaches are separate and are not open source.
+Your copy asks HackathonBuddy for the list of open hackathons with your key, then does everything else on your own computer: matching, scoring, the tracker and the email. Your choices, your tracker and your email password never leave your computer.
+
+This repository is only that tracker and harness. How HackathonBuddy finds hackathons, the website, its search agents, playbooks and coaches are separate and are not open source.
 
 ## If something goes wrong
 
