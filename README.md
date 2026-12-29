@@ -62,7 +62,9 @@ Your copy gets its list of hackathons from HackathonBuddy, so it needs a free ke
 3. Press **Make a key**, then **Copy key**. It starts with `hb_`, and it is shown only once.
 4. Keep it for the next step: `npm run setup` asks for it first.
 
-You can make a new key at any time on the same page, or in **Settings → Your own copy**. The old one then stops working. Keep it to yourself, as it works 48 times a day.
+**Keys last up to 30 days.** You choose 7, 15 or 30 days when you make one. When it runs out, make a new one on the same page (or in **Settings → Your own copy**) and run `npm run setup` again. Making a new key stops the old one.
+
+Keep your key to yourself. It works 48 times a day, and a key used from too many places in one day is paused until the next day.
 
 ## Start
 
@@ -151,7 +153,9 @@ This repository is only that tracker and harness. How HackathonBuddy finds hacka
 |---|---|
 | `Add HACKATHONBUDDY_KEY to .env` | You have no key yet. [Get your free key](#get-your-free-key), then run `npm run setup`. |
 | `That key is not valid` | The key was mistyped, or you made a newer one. Make a new key at [hackathonbuddy.com/key](https://hackathonbuddy.com/key) and run `npm run setup` again. |
+| `Your key has expired` | Keys last up to 30 days. Make a new one at [hackathonbuddy.com/key](https://hackathonbuddy.com/key) and run `npm run setup` again. |
 | `This key has been used 48 times today` | It works again tomorrow. Someone else may be using your key: make a new one. |
+| `This key is being used from too many places today` | Someone else may have your key. Make a new one, which stops the old one. |
 
 ## Help
 
