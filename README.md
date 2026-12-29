@@ -65,7 +65,7 @@ Setup asks a few questions and writes the files for you:
 
 1. **Your HackathonBuddy key.** Paste the key you made. Setup checks it with the site straight away.
 2. **Your email**, for the daily email. Optional.
-3. **Your AI**, if you want one. Optional.
+3. **Your AI.** Optional. You only need it for an intelligent summary at the top of each email and a wider web search. Everything else works without it.
 
 It can send you a test email at the end.
 
@@ -105,6 +105,8 @@ It comes from your own email account, to you. Nothing goes through HackathonBudd
 To get it with your computer off, make a **private** copy of this repository and follow the note at the top of `.github/workflows/daily-email.yml`.
 
 ## Connect your own AI (optional)
+
+You only need an AI for the intelligent extras: a short summary at the top of each email, and a search of the wider web for hackathons the platforms miss. Finding, tracking and the daily email all work without one.
 
 Set `ai.use` in `config.json`:
 

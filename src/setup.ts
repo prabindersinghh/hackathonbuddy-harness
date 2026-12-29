@@ -52,7 +52,8 @@ if (addr) {
   const h = Number(await ask("   Send it after which hour, 0 to 23", String(config.emailHour ?? 8))); config.emailHour = Number.isInteger(h) && h >= 0 && h <= 23 ? h : 8;
 }
 
-console.log(`\n3. Your AI (optional). It writes a short summary at the top of each email, and can search the wider web.
+console.log(`\n3. Your AI (optional). You only need it for intelligent extras: a short summary at the top of
+   each email, written by your AI, and a search of the wider web. Everything else works without it.
    1  No AI
    2  My Claude plan (Claude Code on this computer)${has("claude") ? "  found" : ""}
    3  My ChatGPT plan (Codex on this computer)${has("codex") ? "  found" : ""}
