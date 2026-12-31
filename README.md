@@ -19,6 +19,16 @@
   <a href="#if-something-goes-wrong">Troubleshooting</a>
 </p>
 
+## Explore the globe
+
+<p align="center"><a href="https://hackathonbuddy.com/dashboard"><img src="docs/dashboard.png" width="100%" alt="The HackathonBuddy web dashboard with city clusters on the globe, a ring of online events and a filtered list of hackathons."></a></p>
+
+<p align="center">Each dot is a hackathon. The ring shows online events, and the clusters show what’s happening in each city.<br><a href="https://hackathonbuddy.com/dashboard"><b>Explore the globe on the website →</b></a> &nbsp; · &nbsp; Sign-in required</p>
+
+## On your computer
+
+The open-source tracker gives you a ranked list and a daily email. The interactive globe lives on the website.
+
 <table>
 <tr>
 <td width="62%"><img src="docs/tracker.png" alt="The tracker: your saved hackathons, then the best matches with a score"></td>
