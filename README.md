@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="HackathonBuddy: your own hackathon tracker" width="100%"></p>
+<p align="center"><a href="https://hackathonbuddy.com"><img src="docs/hero.svg" width="100%" alt="HackathonBuddy — Find your next hackathon. Then win it. Open the live website."></a></p>
 
 <p align="center">
   <a href="https://github.com/prabindersinghh/hackathonbuddy-harness/actions/workflows/test.yml"><img src="https://github.com/prabindersinghh/hackathonbuddy-harness/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
@@ -7,51 +7,71 @@
   <img src="https://img.shields.io/badge/price-free-7fb800" alt="Free">
 </p>
 
-<p align="center"><b>Find hackathons that fit you, track the ones you enter, and get one email a day.</b><br>It runs on your computer, keeps your data there, and is free.</p>
+<h1 align="center">Your personal hackathon tracker</h1>
+<p align="center">Tell it what you like and how much time you have.<br>Get a ranked shortlist on your computer and an optional morning email.</p>
 
-<p align="center"><a href="#get-your-free-key">Your free key</a> &nbsp; <a href="#start">Start</a> &nbsp; <a href="#choose-what-you-want">Choose what you want</a> &nbsp; <a href="#get-the-daily-email">Daily email</a> &nbsp; <a href="#connect-your-own-ai-optional">Your own AI</a> &nbsp; <a href="https://hackathonbuddy.com">Website</a></p>
+<p align="center">
+  <a href="#start"><b>Quick start</b></a> &nbsp; · &nbsp;
+  <a href="https://hackathonbuddy.com/key"><b>Get a free key</b></a> &nbsp; · &nbsp;
+  <a href="#choose-what-you-want">Filters</a> &nbsp; · &nbsp;
+  <a href="#get-the-daily-email">Email</a> &nbsp; · &nbsp;
+  <a href="#connect-your-own-ai-optional">AI options</a> &nbsp; · &nbsp;
+  <a href="#if-something-goes-wrong">Troubleshooting</a>
+</p>
 
-> **Up and running in 3 steps, about 5 minutes**
->
-> 1. Get your free key at **[hackathonbuddy.com/key](https://hackathonbuddy.com/key)** (sign in with Google, press **Make a key**).
-> 2. Install [Node.js 22](https://nodejs.org), then run:
->    ```
->    git clone https://github.com/prabindersinghh/hackathonbuddy-harness
->    cd hackathonbuddy-harness
->    npm install
->    npm run setup
->    ```
-> 3. Run `npm start` and open **http://localhost:4100**. That's it.
->
-> Stuck? See [If something goes wrong](#if-something-goes-wrong).
+## Explore the globe
+
+<p align="center"><a href="https://hackathonbuddy.com/dashboard"><img src="docs/dashboard.png" width="100%" alt="The HackathonBuddy web dashboard with city clusters on the globe, a ring of online events and a filtered list of hackathons."></a></p>
+
+<p align="center">Each dot is a hackathon. The ring shows online events, and the clusters show what’s happening in each city.<br><a href="https://hackathonbuddy.com/dashboard"><b>Explore the globe on the website →</b></a> &nbsp; · &nbsp; Sign-in required</p>
+
+## On your computer
+
+The open-source tracker gives you a ranked list and a daily email. The interactive globe lives on the website.
 
 <table>
 <tr>
 <td width="62%"><img src="docs/tracker.png" alt="The tracker: your saved hackathons, then the best matches with a score"></td>
 <td><img src="docs/email.png" alt="The daily email with the best matches"></td>
 </tr>
-<tr><td align="center">The tracker</td><td align="center">The daily email</td></tr>
+<tr><td align="center"><b>Track your entries</b></td><td align="center"><b>Preview your morning email</b></td></tr>
 </table>
 
 ## What it does
 
-| | |
-|---|---|
-| **Finds** | Open hackathons, updated every hour, from [HackathonBuddy](https://hackathonbuddy.com) |
-| **Matches** | Only what fits your subjects, cities, team size and time |
-| **Scores** | How worthwhile each one is, out of 100, by rules you can read in [`src/score.ts`](src/score.ts) |
-| **Tracks** | Saved, registered, shortlisted, finalist, won |
-| **Emails** | One message a day, from your own Gmail |
-| **Explores** | Searches the wider web with your own AI, if you connect one |
+| Find a fit | Make a shortlist | Follow through |
+| :--- | :--- | :--- |
+| Filter the hourly feed by subject, location, team size and time left. | See a score out of 100 for each match. [Read the scoring rules](src/score.ts). | Track each entry from saved to finalist or winner. Send yourself a daily digest from your own email account. |
 
-```mermaid
-flowchart LR
-  A[HackathonBuddy list] --> B[Matches your choices]
-  X[Your own AI, optional] --> B
-  B --> C[Score out of 100]
-  C --> D[Tracker on your computer]
-  C --> E[Daily email from your Gmail]
+**For example**, looking for a free online AI hackathon with at least a week to enter? Set these four fields in [your filters](#choose-what-you-want).
+
+```json
+{
+  "themes": ["AI"],
+  "modes": ["online"],
+  "freeOnly": true,
+  "minDays": 7
+}
 ```
+
+## Start
+
+1. Install [Node.js 22 or later](https://nodejs.org) and [Git](https://git-scm.com/).
+2. [Make a free key](https://hackathonbuddy.com/key) with Google. Copy it now, as it’s only shown once.
+3. Run these commands in your terminal. Paste the key when setup asks for it.
+
+```bash
+git clone https://github.com/prabindersinghh/hackathonbuddy-harness
+cd hackathonbuddy-harness
+npm install
+npm run setup
+npm start
+```
+
+Open **[localhost:4100](http://localhost:4100)** to see your tracker.
+
+> [!TIP]
+> You can skip email and AI during setup. Run `npm run setup` again whenever you want to add them.
 
 ## Get your free key
 
@@ -65,27 +85,6 @@ Your copy gets its list of hackathons from HackathonBuddy, so it needs a free ke
 **Keys last up to 30 days.** You choose 7, 15 or 30 days when you make one. When it runs out, make a new one on the same page (or in **Settings → Your own copy**) and run `npm run setup` again. Making a new key stops the old one.
 
 Keep your key to yourself. It works 48 times a day, and a key used from too many places in one day is paused until the next day.
-
-## Start
-
-You need [Node.js 22](https://nodejs.org) or newer, and [your free key](#get-your-free-key).
-
-```
-git clone https://github.com/prabindersinghh/hackathonbuddy-harness
-cd hackathonbuddy-harness
-npm install
-npm run setup
-```
-
-Setup asks a few questions and writes the files for you:
-
-1. **Your HackathonBuddy key.** Paste the key you made. Setup checks it with the site straight away.
-2. **Your email**, for the daily email. Optional.
-3. **Your AI.** Optional. You only need it for an intelligent summary at the top of each email and a wider web search. Everything else works without it.
-
-It can send you a test email at the end.
-
-Then run `npm start` and open http://localhost:4100.
 
 ## Choose what you want
 
@@ -143,7 +142,16 @@ The app choices start the official app and read its answer. This project never s
 
 ## How it works, and what is not here
 
-Your copy asks HackathonBuddy for the list of open hackathons with your key, then does everything else on your own computer: matching, scoring, the tracker and the email. Your choices, your tracker and your email password never leave your computer.
+```mermaid
+flowchart LR
+  A[HackathonBuddy list] --> B[Matches your choices]
+  X[Your own AI, optional] --> B
+  B --> C[Score out of 100]
+  C --> D[Tracker on your computer]
+  C --> E[Daily email via SMTP]
+```
+
+Your copy asks HackathonBuddy for the list of open hackathons with your key, then does everything else on your own computer: matching, scoring, the tracker and the email. Your tracker is stored locally. Email uses your own SMTP provider. If you enable AI, your selected provider processes the requests.
 
 This repository is only that tracker and harness. How HackathonBuddy finds hackathons, the website, its search agents, playbooks and coaches are separate and are not open source.
 
